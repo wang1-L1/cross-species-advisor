@@ -1,0 +1,91 @@
+{
+  "features": [
+    "A1_ARI_batch",
+    "A2_ASW_batch",
+    "A3_iLISI",
+    "A4_NMI_batch",
+    "A6_PCR_batch",
+    "A7_graph_conn",
+    "B1_ARI_celltype",
+    "B2_ASW_celltype",
+    "B3_cLISI",
+    "B4_NMI_celltype",
+    "C1_N2N_fidelity",
+    "mya",
+    "dim"
+  ],
+  "n_train": 77,
+  "n_tasks": 11,
+  "ridge_alpha": 3,
+  "cv": [
+    {
+      "model": "Ridge",
+      "R2_group3": 0.7298,
+      "MAE_group3": 0.0984,
+      "R2_LOTO": 0.713,
+      "MAE_LOTO": 0.101
+    },
+    {
+      "model": "ElasticNet",
+      "R2_group3": 0.7031,
+      "MAE_group3": 0.1077,
+      "R2_LOTO": 0.6732,
+      "MAE_LOTO": 0.1136
+    },
+    {
+      "model": "RF",
+      "R2_group3": 0.6705,
+      "MAE_group3": 0.1025,
+      "R2_LOTO": 0.6849,
+      "MAE_LOTO": 0.1006
+    }
+  ],
+  "bootstrap": {
+    "Ridge": {
+      "n_boot": 2000,
+      "r2_point": 0.8121,
+      "r2_lo": 0.7316,
+      "r2_med": 0.7837,
+      "r2_hi": 0.8046,
+      "mae_lo": 0.079,
+      "mae_med": 0.0839,
+      "mae_hi": 0.0917
+    },
+    "RF": {
+      "n_boot": 2000,
+      "r2_point": null,
+      "r2_lo": 0.7566,
+      "r2_med": 0.8544,
+      "r2_hi": 0.9002,
+      "mae_lo": 0.0539,
+      "mae_med": 0.0629,
+      "mae_hi": 0.0765
+    }
+  },
+  "family": [
+    {
+      "family": "线性",
+      "n": 33,
+      "r2": 0.8955,
+      "rho": 0.9238
+    },
+    {
+      "family": "序列嵌入",
+      "n": 22,
+      "r2": 0.7033,
+      "rho": 0.8238
+    },
+    {
+      "family": "深度生成",
+      "n": 11,
+      "r2": 0.7729,
+      "rho": 0.8091
+    },
+    {
+      "family": "半监督",
+      "n": 11,
+      "r2": 0.901,
+      "rho": 0.7455
+    }
+  ]
+}
